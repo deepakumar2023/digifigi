@@ -1,0 +1,206 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { 
+  CheckCircle, ArrowLeft, BarChart3, Target, 
+  Search, MousePointer2, Megaphone, TrendingUp, 
+  PieChart, Sparkles 
+} from 'lucide-react';
+import { Link } from 'react-router-dom';
+
+const features = [
+  { title: 'AI-Powered SEO', desc: 'Neural-network driven search optimization.' },
+  { title: 'Predictive Ad Targeting', desc: 'ML models that anticipate user behavior.' },
+  { title: 'Content Strategy', desc: 'High-authority narrative architecture.' },
+  { title: 'Conversion Rate Optimization', desc: 'Statistical A/B testing and funnel refinement.' },
+];
+
+export default function ServiceMarketing() {
+  const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1 }
+    }
+  };
+
+  const item = {
+    hidden: { opacity: 0, y: 20 },
+    show: { opacity: 1, y: 0 }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#08080c] text-white selection:bg-primary-500 selection:text-white">
+      {/* Immersive Background Particles (CSS Radial Gradients) */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[-10%] left-[20%] w-[600px] h-[600px] bg-primary-600/10 rounded-full blur-[130px] opacity-50" />
+        <div className="absolute bottom-[-5%] right-[10%] w-[500px] h-[500px] bg-accent-500/10 rounded-full blur-[120px] opacity-40" />
+      </div>
+
+      <div className="relative pt-32 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Navigation */}
+        <Link to="/" className="group inline-flex items-center text-gray-500 hover:text-primary-400 mb-12 transition-all">
+          <ArrowLeft className="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform" />
+          Back to Innovation Hub
+        </Link>
+
+        {/* Hero Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mb-32">
+          <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-500/10 border border-primary-500/20 text-primary-400 text-sm font-medium mb-6">
+              <Sparkles className="w-4 h-4" />
+              Growth Engineering
+            </div>
+            <h1 className="text-6xl md:text-7xl font-bold mb-6 leading-[1.1] tracking-tight">
+              Precision <br />
+              <span className="bg-gradient-to-r from-primary-400 via-accent-300 to-primary-400 bg-clip-text text-transparent">
+                Digital Marketing
+              </span>
+            </h1>
+            <p className="text-xl text-gray-400 mb-10 leading-relaxed max-w-xl">
+              Converting raw traffic into high-velocity revenue. We combine creative intelligence with predictive automation to master customer acquisition.
+            </p>
+
+            <div className="flex flex-wrap gap-4">
+              <a href="#contact" className="px-8 py-4 bg-gradient-to-r from-primary-600 to-primary-700 text-white rounded-2xl font-bold hover:shadow-[0_0_30px_-5px_rgba(79,70,229,0.4)] transition-all">
+                Audit My Growth
+              </a>
+              <div className="px-6 py-4 bg-white/5 border border-white/10 rounded-2xl flex items-center gap-3">
+                <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+                <span className="text-sm font-semibold text-gray-300">Live Optimization Active</span>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Marketing Data Dashboard Visual */}
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.9 }} 
+            animate={{ opacity: 1, scale: 1 }} 
+            className="relative"
+          >
+            <div className="bg-white/5 backdrop-blur-2xl rounded-[2.5rem] p-8 border border-white/10 shadow-2xl">
+              <div className="flex justify-between items-end mb-8">
+                <div className="space-y-1">
+                  <p className="text-xs text-gray-500 uppercase tracking-widest">Revenue Growth</p>
+                  <p className="text-3xl font-bold text-white">+312%</p>
+                </div>
+                <TrendingUp className="text-primary-400 w-10 h-10" />
+              </div>
+              
+              {/* Animated Chart Bars */}
+              <div className="flex items-end gap-3 h-32">
+                {[40, 70, 45, 90, 65, 100, 85].map((h, i) => (
+                  <motion.div 
+                    key={i}
+                    initial={{ height: 0 }}
+                    animate={{ height: `${h}%` }}
+                    transition={{ delay: i * 0.1, duration: 1 }}
+                    className="flex-1 bg-gradient-to-t from-primary-600 to-accent-400 rounded-t-lg opacity-80"
+                  />
+                ))}
+              </div>
+            </div>
+            
+            {/* Floating KPI Badge */}
+            <motion.div 
+              animate={{ y: [0, 15, 0] }}
+              transition={{ repeat: Infinity, duration: 6 }}
+              className="absolute -top-6 -right-6 p-6 bg-[#1a1a24] border border-white/10 rounded-3xl shadow-2xl"
+            >
+              <div className="text-xs text-gray-500 mb-1">CPA Reduction</div>
+              <div className="text-2xl font-black text-accent-400">45% ↓</div>
+            </motion.div>
+          </motion.div>
+        </div>
+
+        {/* Feature Bento Grid */}
+        <motion.div 
+          variants={container}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-32"
+        >
+          {features.map((f, i) => (
+            <motion.div key={i} variants={item} className="group p-8 bg-white/5 border border-white/10 rounded-[2rem] hover:bg-white/[0.08] transition-all">
+              <div className="w-12 h-12 bg-primary-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:rotate-12 transition-transform">
+                <CheckCircle className="w-6 h-6 text-primary-400" />
+              </div>
+              <h3 className="text-lg font-bold mb-2">{f.title}</h3>
+              <p className="text-gray-500 text-sm leading-relaxed">{f.desc}</p>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* Deliverables & Strategy Bento */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-2 p-12 rounded-[3.5rem] bg-gradient-to-br from-white/10 to-transparent border border-white/10 relative overflow-hidden">
+            <div className="relative z-10">
+              <h3 className="text-3xl font-bold mb-12 flex items-center gap-4">
+                <Target className="w-8 h-8 text-primary-400" />
+                Growth Deliverables
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div className="space-y-6">
+                  <div className="flex gap-4">
+                    <div className="flex-shrink-0 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-primary-400 font-bold border border-white/10">1</div>
+                    <div>
+                      <h4 className="font-bold mb-1">Full-Funnel Acquisition</h4>
+                      <p className="text-sm text-gray-500">Mapping the entire user journey from first touch to loyal advocate.</p>
+                    </div>
+                  </div>
+                  <div className="flex gap-4">
+                    <div className="flex-shrink-0 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-primary-400 font-bold border border-white/10">2</div>
+                    <div>
+                      <h4 className="font-bold mb-1">Performance Media</h4>
+                      <p className="text-sm text-gray-500">Aggressive scale across Meta, Google, and Programmatic networks.</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="space-y-6">
+                  <div className="flex gap-4">
+                    <div className="flex-shrink-0 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-primary-400 font-bold border border-white/10">3</div>
+                    <div>
+                      <h4 className="font-bold mb-1">Creative Analytics</h4>
+                      <p className="text-sm text-gray-500">Designing assets based on performance data and psychological triggers.</p>
+                    </div>
+                  </div>
+                  <div className="flex gap-4">
+                    <div className="flex-shrink-0 w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-primary-400 font-bold border border-white/10">4</div>
+                    <div>
+                      <h4 className="font-bold mb-1">Growth Loops</h4>
+                      <p className="text-sm text-gray-500">Building self-sustaining systems for viral and referral expansion.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside className="space-y-8">
+            <div className="p-10 rounded-[3.5rem] bg-white/5 border border-white/10">
+              <h4 className="text-xl font-bold mb-6 flex items-center gap-2">
+                <MousePointer2 className="w-5 h-5 text-accent-400" />
+                The Tech Stack
+              </h4>
+              <div className="flex flex-wrap gap-2">
+                {['GA4', 'BigQuery', 'Meta Ads', 'HubSpot', 'Segment', 'Optimizely'].map(tag => (
+                  <span key={tag} className="px-4 py-1.5 bg-white/5 border border-white/10 rounded-xl text-xs font-semibold text-gray-400">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="p-10 rounded-[3.5rem] bg-gradient-to-br from-primary-600/20 to-accent-500/20 border border-primary-500/20 group hover:bg-primary-600/30 transition-colors">
+              <PieChart className="w-8 h-8 text-primary-400 mb-4" />
+              <h4 className="text-xl font-bold mb-3">SaaS Case Study</h4>
+              <p className="text-sm text-gray-400 leading-relaxed italic">
+                "Drove a 3x increase in qualified leads while simultaneously reducing CPA by 45% through aggressive A/B testing and audience modeling."
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  );
+}
