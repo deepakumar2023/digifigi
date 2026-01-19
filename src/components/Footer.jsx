@@ -33,7 +33,7 @@ const Footer = () => {
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
       {/* Newsletter Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -54,7 +54,7 @@ const Footer = () => {
             <div className="flex flex-col sm:flex-row w-full lg:w-auto bg-white/5 p-1.5 rounded-2xl border border-white/10 backdrop-blur-md gap-2">
               <input
                 type="email"
-                placeholder="architect@company.com"
+                placeholder="info@imalio.com"
                 className="flex-1 px-4 py-3 md:py-4 bg-transparent focus:outline-none text-white placeholder-gray-600 font-medium text-sm md:w-64 lg:w-80"
               />
               <button className="whitespace-nowrap px-6 py-3 md:py-4 bg-white text-black rounded-xl font-black uppercase tracking-widest text-[10px] md:text-xs hover:bg-accent-400 hover:text-white transition-all duration-300 flex items-center justify-center gap-2">
@@ -121,13 +121,13 @@ const Footer = () => {
                 <div className="w-9 h-9 md:w-10 md:h-10 rounded-lg bg-primary-500/10 flex items-center justify-center border border-primary-500/20 group-hover:bg-primary-500 group-hover:text-white transition-all">
                   <Mail className="w-4 h-4" />
                 </div>
-                <span className="text-gray-400 font-bold text-xs md:text-sm truncate">contact@imalio.com</span>
+                <span className="text-gray-400 font-bold text-xs md:text-sm truncate">info@imalio.com</span>
               </div>
               <div className="flex items-center gap-3 group cursor-pointer">
                 <div className="w-9 h-9 md:w-10 md:h-10 rounded-lg bg-accent-500/10 flex items-center justify-center border border-accent-500/20 group-hover:bg-accent-500 group-hover:text-white transition-all">
                   <Phone className="w-4 h-4" />
                 </div>
-                <span className="text-gray-400 font-bold text-xs md:text-sm">+1 (555) 123-4567</span>
+                <span className="text-gray-400 font-bold text-xs md:text-sm">+91-7880958868  <br /> +91 74287 91233</span>
               </div>
             </div>
           </div>

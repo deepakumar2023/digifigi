@@ -60,23 +60,50 @@ export default function ContactUs() {
               </p>
             </motion.div>
 
-            <motion.div variants={item} className="space-y-6">
-              {[
-                { icon: Mail, title: 'Direct Email', value: 'contact@imalio.com', color: 'text-blue-400' },
-                { icon: Phone, title: 'Fast Response', value: '+1 (555) 123-4567', color: 'text-cyan-400' },
-                { icon: MapPin, title: 'Global Hub', value: '123 Business Street, Tech City', color: 'text-purple-400' },
-              ].map((info) => (
-                <div key={info.title} className="group flex items-center gap-6 p-4 rounded-2xl hover:bg-white/5 transition-all border border-transparent hover:border-white/10">
-                  <div className={`w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center ${info.color} border border-white/10 group-hover:scale-110 transition-transform`}>
-                    <info.icon className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <div className="text-gray-500 text-xs font-bold uppercase tracking-widest mb-1">{info.title}</div>
-                    <div className="text-white text-lg font-semibold tracking-tight">{info.value}</div>
-                  </div>
-                </div>
-              ))}
-            </motion.div>
+           <motion.div variants={item} className="space-y-6">
+  {[
+    {
+      icon: Mail,
+      title: 'Direct Email',
+      value: ['info@imalio.com'],
+      color: 'text-blue-400',
+    },
+    {
+      icon: Phone,
+      title: 'Fast Response',
+      value: ['+91-7880958868', '+91-74287 91233'],
+      color: 'text-cyan-400',
+    },
+  ].map((info) => (
+    <div
+      key={info.title}
+      className="group flex items-center gap-6 p-4 rounded-2xl hover:bg-white/5 transition-all border border-transparent hover:border-white/10"
+    >
+      <div
+        className={`w-14 h-14 rounded-2xl bg-white/5 flex items-center justify-center ${info.color} border border-white/10 group-hover:scale-110 transition-transform`}
+      >
+        <info.icon className="w-6 h-6" />
+      </div>
+
+      <div>
+        <div className="text-gray-500 text-xs font-bold uppercase tracking-widest mb-1">
+          {info.title}
+        </div>
+
+        {/* 🔥 Line break handled here */}
+        <div className="text-white text-lg font-semibold tracking-tight">
+          {info.value.map((val, i) => (
+            <div key={i}>{val}</div>
+          ))}
+        </div>
+      </div>
+    </div>
+  ))}
+</motion.div>
+
+
+
+            
           </div>
 
           {/* Right Side: High-Tech Form */}

@@ -1,4 +1,4 @@
-import React from 'react';
+import  { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, Clock, ArrowRight, Tag, Terminal, Search, Zap } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -37,6 +37,31 @@ const posts = [
 ];
 
 export default function Blog() {
+
+const [blogs, setBlogs] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("https://backend.imalio.com/blogs-api.php")
+      .then((response) => response.json())
+      .then((data) => {
+        setBlogs(data);   // state me store
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) {
+    return <p>Loading...</p>;
+  }
+
+
+
+  console.log(blogs,"what is datav")
+
   return (
     <div className="min-h-screen bg-[#050508] text-white selection:bg-accent-500 selection:text-white">
       {/* Background Ambience */}

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import  { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll } from 'framer-motion';
 import { Menu, X, ChevronDown, Rocket, Sparkles } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
@@ -160,7 +160,7 @@ const Navbar = ({ scrolled }) => {
                   smooth
                   key={link.name}
                   to={link.href}
-                  className="block text-5xl font-black text-white hover:text-primary-500 transition-colors"
+                  className="block text-[16px] font-black text-white hover:text-primary-500 transition-colors"
                   onClick={() => setIsOpen(false)}
                 >
                   {link.name}
@@ -168,7 +168,7 @@ const Navbar = ({ scrolled }) => {
               ))}
             </div>
 
-            <div className="mt-auto">
+            {/* <div className="mt-auto">
               <HashLink
                 smooth
                 to="/#contact"
@@ -177,7 +177,7 @@ const Navbar = ({ scrolled }) => {
               >
                 Let's Talk
               </HashLink>
-            </div>
+            </div> */}
           </motion.div>
         )}
       </AnimatePresence>

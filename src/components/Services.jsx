@@ -93,7 +93,7 @@ const Services = () => {
             >
               <div className="h-full bg-white/5 backdrop-blur-xl rounded-[2.5rem] overflow-hidden shadow-2xl transition-all duration-500 border border-white/10 flex flex-col hover:border-primary-500/50">
                 {/* Visual Header */}
-                <div className="relative h-72 overflow-hidden">
+                <div className="relative h-60 overflow-hidden">
                   <img
                     src={service.image}
                     alt={service.title}
