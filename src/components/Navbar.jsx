@@ -1,4 +1,4 @@
-import  { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll } from 'framer-motion';
 import { Menu, X, ChevronDown, Rocket, Sparkles } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
@@ -31,6 +31,8 @@ const Navbar = ({ scrolled }) => {
     { name: 'Software Engineering', to: '/services/software', desc: 'React, Next.js, PHP' },
     { name: 'Digital Marketing', to: '/services/marketing', desc: 'Growth & SEO' },
     { name: 'Mobile Innovation', to: '/services/mobile-apps', desc: 'Flutter Solutions' },
+    { name: 'Cybersecurity & Compliance', to: '/services/cybersecurity', desc: 'Security Audits' },
+    { name: 'Information Security', to: '/services/info-security', desc: 'Data Protection' },
   ];
 
   return (
@@ -45,11 +47,10 @@ const Navbar = ({ scrolled }) => {
         <motion.nav
           initial={{ y: -100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          className={`pointer-events-auto flex items-center justify-between px-6 py-3 transition-all duration-500 rounded-full border shadow-2xl ${
-            scrolled 
-              ? 'w-full md:w-[90%] lg:w-[80%] bg-[#0d0d14]/80 backdrop-blur-2xl border-white/10' 
+          className={`pointer-events-auto flex items-center justify-between px-6 py-3 transition-all duration-500 rounded-full border shadow-2xl ${scrolled
+              ? 'w-full md:w-[90%] lg:w-[80%] bg-[#0d0d14]/80 backdrop-blur-2xl border-white/10'
               : 'w-full bg-transparent border-transparent shadow-none'
-          }`}
+            }`}
         >
           {/* Logo Section */}
           <Link to="/" className="flex items-center gap-3 group">
@@ -129,7 +130,7 @@ const Navbar = ({ scrolled }) => {
           </div>
 
           {/* Mobile Menu Toggle */}
-          <button 
+          <button
             className="md:hidden p-2 rounded-xl bg-white/5 text-white"
             onClick={() => setIsOpen(!isOpen)}
           >

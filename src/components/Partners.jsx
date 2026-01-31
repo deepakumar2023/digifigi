@@ -50,8 +50,8 @@ const Partners = () => {
     </motion.div>
 
     {/* Infinite Marquee Logo Wall */}
-    <div className="relative group py-[20px]">
-      {/* Gradient Masks */}
+    {/* <div className="relative group py-[20px]"> 
+
       <div className="absolute inset-y-0 left-0 w-[160px] bg-gradient-to-r from-[#050508] to-transparent z-20 pointer-events-none" />
       <div className="absolute inset-y-0 right-0 w-[160px] bg-gradient-to-l from-[#050508] to-transparent z-20 pointer-events-none" />
 
@@ -77,9 +77,53 @@ const Partners = () => {
           </div>
         ))}
       </motion.div>
-    </div>
+    </div> */}
 
-    {/* CTA */}
+
+    {/* Infinite Marquee Logo Wall */}
+<div className="relative group py-[20px]">
+  {/* Gradient Masks */}
+  <div className="absolute inset-y-0 left-0 w-[160px] bg-gradient-to-r from-[#020204] to-transparent z-20 pointer-events-none" />
+  <div className="absolute inset-y-0 right-0 w-[160px] bg-gradient-to-l from-[#020204] to-transparent z-20 pointer-events-none" />
+
+  <motion.div
+    className="flex gap-[48px] w-max"
+    animate={{ x: ["0%", "-50%"] }}
+    transition={{
+      duration: 30,
+      repeat: Infinity,
+      ease: "linear",
+    }}
+  >
+    {doublePartners.map((partner, index) => (
+      <div
+        key={index}
+        className="w-[192px] h-[112px] 
+        bg-black/40 backdrop-blur-md 
+        rounded-[32px] 
+        border border-white/5 
+        flex items-center justify-center p-[32px] 
+        transition-all duration-500 
+        hover:bg-black/60 hover:border-accent-500/40 
+        group/logo"
+      >
+        <img
+          src={partner.logo}
+          alt={partner.name}
+          className="max-w-full max-h-full object-contain 
+          filter brightness-75 invert opacity-30 
+          group-hover/logo:opacity-100 
+          group-hover/logo:brightness-100 
+          group-hover/logo:invert-0 
+          transition-all duration-500"
+        />
+      </div>
+    ))}
+  </motion.div>
+</div>
+
+
+   
     <motion.div
       initial={{ opacity: 0, scale: 0.95 }}
       whileInView={{ opacity: 1, scale: 1 }}

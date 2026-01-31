@@ -6,7 +6,10 @@ import Home from './pages/Home';
 import ServiceSoftware from './pages/ServiceSoftware';
 import ServiceMarketing from './pages/ServiceMarketing';
 import ServiceMobileApps from './pages/ServiceMobileApps';
+import ServiceCybersecurity from './pages/ServiceCybersecurity';
+import ServiceInfoSecurity from './pages/ServiceInfoSecurity';
 import Blog from './pages/Blog';
+import BlogDetail from './pages/BlogDetail';
 
 function App() {
   const [scrolled, setScrolled] = useState(false);
@@ -27,7 +30,10 @@ function App() {
         <Route path="/services/software" element={<ServiceSoftware />} />
         <Route path="/services/marketing" element={<ServiceMarketing />} />
         <Route path="/services/mobile-apps" element={<ServiceMobileApps />} />
+        <Route path="/services/cybersecurity" element={<ServiceCybersecurity />} />
+        <Route path="/services/info-security" element={<ServiceInfoSecurity />} />
         <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:id" element={<BlogDetail />} />
       </Routes>
       <Footer />
     </div>

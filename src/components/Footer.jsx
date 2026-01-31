@@ -12,6 +12,8 @@ const Footer = () => {
       { name: 'Software Engineering', to: '/services/software' },
       { name: 'Growth Marketing', to: '/services/marketing' },
       { name: 'Mobile Innovation', to: '/services/mobile-apps' },
+      { name: 'Cybersecurity and IT Compliance', to: '/services/cybersecurity' },
+      { name: 'Information Security', to: '/services/info-security' },
     ],
     Company: [
       { name: 'About Mission', to: '/#about' },
