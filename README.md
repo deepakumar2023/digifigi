@@ -1,4 +1,4 @@
-# Imalio - Modern IT Solutions Website
+# digifizzi - Modern IT Solutions Website
 
 A modern, fully responsive website built with Vite, React, Tailwind CSS, and Framer Motion featuring smooth animations and contemporary design.
 
@@ -126,4 +126,4 @@ frontend/
 
 ## 📄 License
 
-© 2025 Imalio. All rights reserved.
+© 2025 digifizzi. All rights reserved.
